@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Club Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #6993d6;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 70%;
+            margin: 30px auto;
+            background-color: #ffffff;
+            padding: 15px 70px;
+            border-radius: 10px;
+            box-shadow: 0 0 90px rgba(0,0,0,0.1);
+        }
+        h2 {
+	    font-family:Courier New;
+            text-align: center;
+            color: #2c3e50;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+      		background-color: #ffffff;
+        }
+        label {
+            margin-top: 12px;
+            font-weight: bold;
+      		background-color: #ffffff;
+        }
+        input, select, textarea {
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ffffff;
+      		color: #ffffff;
+            font-size: 14px;
+      		background-color: #5a7eb8;
+        }
+        textarea {
+            resize: vertical;
+      		color:#ffffff
+        }
+        .gender, .clubs {
+            margin-top: 5px;
+        }
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #3498db;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        button[type="reset"] {
+            background-color: #e74c3c;
+        }
+        button:hover {
+            transform: scale(1.3);
+        }
+      	input::placeholder,
+        textarea::placeholder {
+            color: #ffffff;    
+            font-style: italic; 
+      		font-weight: bold;
+        }
+
+        
+        #fullname::placeholder {
+            color: #fffffff;
+        }
+    </style>
+	<script>
+	    function validateForm(event) {
+      event.preventDefault(); // prevent submission until all checks pass
+
+      // Get all inputs
+      const fullName = document.getElementById("fullname").value.trim();
+      const roll = document.getElementById("roll").value.trim();
+      const dept = document.getElementById("department").value.trim();
+      const year = document.getElementById("year").value;
+      const email = document.getElementById("email").value.trim();
+      const contact = document.getElementById("contact").value.trim();
+      const dob = document.getElementById("dob").value;
+      const reason = document.getElementById("reason").value.trim();
+
+      // Regex patterns
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      const rollPattern = /^[A-Za-z0-9-]+$/;
+      const contactPattern = /^[0-9]{10}$/;
+
+      // Validate full name
+      if (fullName === "") {
+        alert("Please enter your full name.");
+        return false;
+      }
+
+      // Validate roll number
+      if (!roll.match(rollPattern)) {
+        alert("Please enter a valid roll number (letters, digits or - only).");
+        return false;
+      }
+
+      // Validate department
+      if (dept === "") {
+        alert("Please enter your department.");
+        return false;
+      }
+
+      // Validate year
+      if (year === "") {
+        alert("Please select your year of study.");
+        return false;
+      }
+
+      // Validate gender
+      const genderChecked = document.querySelector('input[name="gender"]:checked');
+      if (!genderChecked) {
+        alert("Please select your gender.");
+        return false;
+      }
+
+      // Validate at least one club
+      const clubChecked = document.querySelectorAll('input[name="clubs"]:checked');
+      if (clubChecked.length === 0) {
+        alert("Please select at least one club you’re interested in.");
+        return false;
+      }
+
+      // Validate email
+      if (!email.match(emailPattern)) {
+        alert("Please enter a valid email address.");
+        return false;
+      }
+
+      // Validate contact number
+      if (!contact.match(contactPattern)) {
+        alert("Contact number must be exactly 10 digits.");
+        return false;
+      }
+
+      // Validate DOB
+      if (dob === "") {
+        alert("Please select your date of birth.");
+        return false;
+      }
+
+      // Validate reason
+      if (reason.length < 10) {
+        alert("Please write at least 10 characters in your reason for joining.");
+        return false;
+      }
+
+      // If everything is valid
+      alert("✅ Form submitted successfully!");
+      event.target.submit(); // finally submit
+      return true;
+    }
+	
+	
+	
+	
+	
+	
+	</script>
+</head>
+<body>
+    <div class="container">
+        <h2>College Club Registration Form</h2>
+        <form>
+            <label for="fullname">Full Name:</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Enter your full name." required>
+
+            <label for="roll">Roll Number:</label>
+            <input type="text" id="roll" name="roll" placeholder="Enter your roll number." required>
+
+            <label for="department">Department:</label>
+            <input type="text" id="department" name="department" placeholder="Enter your department" required>
+
+            <label for="year">Year of Study:</label>
+            <select id="year" name="year" required>
+                <option value="">-- Select Year --</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+            </select>
+
+            <label>Gender:</label>
+            <div class="gender">
+                <input type="radio" id="male" name="gender" value="male" required>
+                <label for="male">Male</label>
+                <input type="radio" id="female" name="gender" value="female">
+                <label for="female">Female</label>
+                <input type="radio" id="other" name="gender" value="other">
+                <label for="other">Other</label>
+            </div>
+
+            <label>Clubs Interested In:</label>
+            <div class="clubs">
+                <input type="checkbox" id="music" name="clubs" value="music">
+                <label for="music">Music Club</label><br>
+                <input type="checkbox" id="dance" name="clubs" value="dance">
+                <label for="dance">Dance Club</label><br>
+                <input type="checkbox" id="coding" name="clubs" value="coding">
+                <label for="coding">Coding Club</label><br>
+                <input type="checkbox" id="literary" name="clubs" value="literary">
+                <label for="literary">Literary Club</label><br>
+                <input type="checkbox" id="sports" name="clubs" value="sports">
+                <label for="sports">Sports Club</label>
+            </div>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+
+            <label for="contact">Contact Number:</label>
+            <input type="tel" id="contact" name="contact" placeholder="Enter your contact number" pattern="[0-9]{10}" required>
+
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob" required>
+
+            <label for="photo">Upload Profile Photo:</label>
+            <input type="file" id="photo" name="photo" accept="image/*">
+
+            <label for="reason">Short Description or Reason for Joining:</label>
+            <textarea id="reason" name="reason" rows="4" placeholder="Write a few lines about why you want to join..." required></textarea>
+
+            <div class="buttons">
+                <button type="submit">Submit</button>
+                <button type="reset">Reset</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
